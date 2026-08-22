@@ -1,2 +1,31 @@
-# water-reminder-bot
-Telegram bot that reminds you to drink water every hour from 08:00 to 22:00 Moscow time.
+# Telegram-бот «Пора пить воду»
+
+Бот напоминает подписавшимся пользователям пить воду в начале каждого часа с 08:00 до 22:00 по московскому времени. Подписки хранятся в SQLite.
+
+## Запуск
+
+1. Создайте бота через [@BotFather](https://t.me/BotFather) и скопируйте токен.
+2. Подготовьте окружение:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   cp .env.example .env
+   ```
+
+3. Вставьте токен в `.env` и запустите:
+
+   ```bash
+   python bot.py
+   ```
+
+4. Откройте бота в Telegram и отправьте `/start`.
+
+## Команды
+
+- `/start` — включить напоминания;
+- `/stop` — отключить;
+- `/status` — проверить статус.
+
+Время, текст и путь к базе можно изменить в `.env`.
