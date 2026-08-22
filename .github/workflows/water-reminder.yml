@@ -18,5 +18,16 @@ jobs:
       - name: Send Telegram reminder
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BOT_SHARED_SECRET: ${{ secrets.BOT_SHARED_SECRET }}
         run: python send_reminder.py
+
+      - name: Configure Telegram webhook
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BOT_SHARED_SECRET: ${{ secrets.BOT_SHARED_SECRET }}
+        run: |
+          curl --fail --silent --show-error \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
+            --data-urlencode "url=https://water-reminder-bot.vercel.app/api/webhook" \
+            --data-urlencode "secret_token=${BOT_SHARED_SECRET}"
