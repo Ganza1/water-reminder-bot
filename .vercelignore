@@ -3,6 +3,7 @@ __pycache__/
 work/
 outputs/
 *.py
+!.vercelignore
 requirements.txt
 .env*
 subscribers.db
